@@ -15,6 +15,9 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void count();
+
 private:
     Ui::MainWindow *ui;
 };
