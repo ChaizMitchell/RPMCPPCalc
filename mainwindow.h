@@ -17,6 +17,7 @@ public:
 
 private slots:
     void count();
+    void addNum();
 
 private:
     Ui::MainWindow *ui;

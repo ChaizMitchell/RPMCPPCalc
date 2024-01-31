@@ -1,27 +1,31 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "QSignalMapper"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    connect(ui->pushButton, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_2, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_3, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_4, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_5, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_6, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_7, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_8, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_9, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_10, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_11, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_12, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_13, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_14, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_15, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
-    connect(ui->pushButton_16, SIGNAL(clicked()), ui->textEdit, SLOT(count()) );
+    QObject::connect(ui->pushButton, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_2, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_3, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_4, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_5, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_6, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_7, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_8, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_9, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_10, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_11, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_12, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_13, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_14, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_15, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_16, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_17, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_18, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->textEdit, &QTextEdit::textChanged, this, &MainWindow::addNum);
 }
 
 MainWindow::~MainWindow()
@@ -29,8 +33,13 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-
 void MainWindow::count()
 {
 
+}
+
+void MainWindow::addNum()
+{
+    QPushButton *button = (QPushButton *)sender();
+    ui->textEdit->insertPlainText(button->text());
 }
