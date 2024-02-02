@@ -2,7 +2,7 @@
 #define TOKEN_H
 
 #include <QString>
-
+#include <QDebug>
 class Token
 {
 public:
@@ -26,12 +26,13 @@ public:
         LEFT   // левоассоциативный
     };
 
+    Token();
     Token(QString token, Type type, OperatorAssociativity asc = NONE);
 
     // Приоритет
     int getPrecendance() const;
 
-    // Геттеры ( ну у нас же ООП :D )
+    // Геттеры
     const Type& getType() const  { return type; }
     const OperatorAssociativity& getAsc() const { return opAsc; }
     const QString& getStr() const { return str; }

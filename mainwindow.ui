@@ -464,12 +464,9 @@ background-color: rgb(36, 36, 36);</string>
       </widget>
      </item>
      <item>
-      <widget class="QPlainTextEdit" name="plainTextEdit">
+      <widget class="QTextEdit" name="textEdit_2">
        <property name="styleSheet">
         <string notr="true">color: rgb(255, 165, 0);</string>
-       </property>
-       <property name="tabChangesFocus">
-        <bool>false</bool>
        </property>
       </widget>
      </item>

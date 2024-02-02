@@ -1,6 +1,5 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
-#include "QSignalMapper"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -25,7 +24,6 @@ MainWindow::MainWindow(QWidget *parent)
     QObject::connect(ui->pushButton_16, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_17, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_18, &QPushButton::clicked, this, &MainWindow::addNum);
-    QObject::connect(ui->textEdit, &QTextEdit::textChanged, this, &MainWindow::addNum);
 }
 
 MainWindow::~MainWindow()
