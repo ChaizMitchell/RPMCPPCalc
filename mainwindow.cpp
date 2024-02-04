@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "converterrpn.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -17,13 +18,14 @@ MainWindow::MainWindow(QWidget *parent)
     QObject::connect(ui->pushButton_9, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_10, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_11, &QPushButton::clicked, this, &MainWindow::addNum);
-    QObject::connect(ui->pushButton_12, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_13, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_14, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_15, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_16, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_17, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_18, &QPushButton::clicked, this, &MainWindow::addNum);
+    QObject::connect(ui->pushButton_12, &QPushButton::clicked, this, &MainWindow::count);
+
 }
 
 MainWindow::~MainWindow()
@@ -33,7 +35,8 @@ MainWindow::~MainWindow()
 
 void MainWindow::count()
 {
-
+    ConverterRPN converter;
+    ui->textEdit_2->append(converter.convertExpression(ui->textEdit->toPlainText()));
 }
 
 void MainWindow::addNum()
