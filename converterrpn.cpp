@@ -14,7 +14,7 @@ QString ConverterRPN::convertExpression(QString inExpr)
     {
         QChar currentChar = inExpr[i];
         if(currentChar == ' ' || currentChar == '\n') continue;
-        else if(currentChar.isDigit())
+        else if(currentChar.isDigit() || currentChar == '.')
         {
             outExpr.append(currentChar);
 

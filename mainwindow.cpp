@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "converterrpn.h"
+#include "calculator.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -25,7 +26,6 @@ MainWindow::MainWindow(QWidget *parent)
     QObject::connect(ui->pushButton_17, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_18, &QPushButton::clicked, this, &MainWindow::addNum);
     QObject::connect(ui->pushButton_12, &QPushButton::clicked, this, &MainWindow::count);
-
 }
 
 MainWindow::~MainWindow()
@@ -35,8 +35,12 @@ MainWindow::~MainWindow()
 
 void MainWindow::count()
 {
+    ui->textEdit_2->clear();
     ConverterRPN converter;
-    ui->textEdit_2->append(converter.convertExpression(ui->textEdit->toPlainText()));
+    Calculator calculator;
+    QString RPNexprt = converter.convertExpression(ui->textEdit->toPlainText());
+    QString answer = QString::number(calculator.calculate(RPNexprt));
+    ui->textEdit_2->append(answer);
 }
 
 void MainWindow::addNum()
