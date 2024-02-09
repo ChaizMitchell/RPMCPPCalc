@@ -11,18 +11,18 @@ class ConverterRPN
 public:
     ConverterRPN();
     ~ConverterRPN() {}
-    QString convertExpression(QString expr);
+    QString fixExpression(QString expr);
+    QString convertExpression(QString inExpr);
 
-    QMap<QChar, int> operations =
+    QMap<QString, int> operations =
     {
-        //{'(', 1},
-        //{')', 1},
-        {'-', 2},
-        {'+', 2},
-        {'*', 3},
-        {'/', 3},
-        {'^', 4}
-
+        {"-", 2},
+        {"+", 2},
+        {"*", 3},
+        {"/", 3},
+        {"~", 3},
+        {"^", 4},
+        {"√", 4}
     };
 };
 

@@ -6,6 +6,17 @@ ConverterRPN::ConverterRPN()
 
 }
 
+QString ConverterRPN::fixExpression(QString expr)
+{
+    QString outString;
+    int openBracketCounter = 0;
+    int closeBracketCounter = 0;
+    for(size_t i = 0; i < expr.length(); i++)
+    {
+        if(expr[i] == ' ') expr.remove(i, 1);
+    }
+}
+
 QString ConverterRPN::convertExpression(QString inExpr)
 {
     QString outExpr;
@@ -17,18 +28,14 @@ QString ConverterRPN::convertExpression(QString inExpr)
         else if(currentChar.isDigit() || currentChar == '.')
         {
             outExpr.append(currentChar);
-
         }
         else if(operations.contains(currentChar))
         {
             outExpr.append(" ");
-            if (!stack.isEmpty())
+            while (!stack.isEmpty() && operations[stack.top()] >= operations[currentChar])
             {
-                while (operations[stack.top()] >= operations[currentChar])
-                {
-                    outExpr.append(stack.pop());
-                    outExpr.append(" ");
-                }
+                outExpr.append(stack.pop());
+                outExpr.append(" ");
             }
             if(stack.isEmpty() || operations[currentChar] > operations[stack.top()])
             {

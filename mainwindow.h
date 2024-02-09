@@ -17,9 +17,14 @@ public:
 
 private slots:
     void count();
-    void addNum();
+    void addChar();
+    void keyPressEvent(QKeyEvent *event);
+
+
+    void on_textEdit_2_textChanged();
 
 private:
     Ui::MainWindow *ui;
 };
+
 #endif // MAINWINDOW_H

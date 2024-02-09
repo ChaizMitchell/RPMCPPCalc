@@ -1,6 +1,7 @@
 #include "calculator.h"
 #include <QStack>
 #include <QDebug>
+#include <cmath>
 
 Calculator::Calculator()
 {
@@ -29,6 +30,7 @@ double Calculator::calculate(QString expr) {
             case '-': res = n1 - n2; break;
             case '*': res = n1 * n2; break;
             case '/': res = n1 / n2; break;
+            case '^': res = std::pow(n1, n2); break;
             default: qDebug() << "Ошибка !\n";
             }
             stack.push(res);
